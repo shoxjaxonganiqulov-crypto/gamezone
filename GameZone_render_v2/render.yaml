@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: gamezone
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: PRIVATE_CHANNEL_ID
+        sync: false
+      - key: PUBLIC_CHANNEL_ID
+        sync: false
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: RAWG_API_KEY
+        sync: false
+      - key: TZ_OFFSET
+        value: "5"
